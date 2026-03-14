@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You</title>
+    <style>
+        body { background: black; color: #ff69b4; font-family: 'Courier New', Courier, monospace; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #matrix { position: fixed; top: 0; left: 0; z-index: -1; }
+        .content { text-align: center; display: none; }
+        .active { display: block; animation: fadeIn 2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .photo-heart { width: 300px; height: 300px; background: url('https://cdn.discordapp.com/attachments/1482196120716316818/1482196196125573280/Untitled13_20260313191332.jpg?ex=69b61247&is=69b4c0c7&hm=6b95f834eb353529c8d6d0030bc9854b7a66a04e3f456df0e61fad1b6f414962&'); background-size: cover; clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'); }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div id="countdown" class="active"><h1>3</h1></div>
+    <div id="message" class="content">
+        <h2 id="poetic-text">Do you like my birthday gift. Ma :)</h2>
+        <div class="photo-heart"></div>
+    </div>
+
+    <script>
+        // Matrix Effect Logic
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "LOVEYOUMYPOOKIE";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff69b4";
+            ctx.font = fontSize + "px arial";
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 33);
+
+        // Countdown Logic
+        let count = 3;
+        const timer = setInterval(() => {
+            count--;
+            if (count > 0) {
+                document.querySelector('#countdown h1').innerText = count;
+            } else {
+                clearInterval(timer);
+                document.getElementById('countdown').style.display = 'none';
+                document.getElementById('message').classList.add('active');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
